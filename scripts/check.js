@@ -4,7 +4,7 @@
     if (!token) {
         window.location.href = "index.html"
         return
-    }
+    } 
 
     fetch("https://67heisenberg67.pythonanywhere.com/check", {
         method: "POST",
