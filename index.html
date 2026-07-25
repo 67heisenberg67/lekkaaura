@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
     <style>
         body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
             font-family: Arial, Helvetica, sans-serif;
             background-color: black;
             color: #fff;
-            text-shadow: 
-              0 0 5px #fff, 
-              0 0 10px #fff, 
-              /* 0 0 20px #ffffff,  */
-              /* 0 0 30px #ffffff,  */
-              0 0 40px rgb(255, 255, 255);
             
         }
+
         input {
           border-radius: 10px;
           outline: 2px solid #FEBF00;
@@ -40,6 +40,7 @@
             border-radius: 10px;
             outline: 2px solid #FEBF00;
         }
+
         button:hover{
             outline-offset: 5px;
         }
@@ -50,23 +51,74 @@
             margin-top: 200px;
             text-align: center;
         }
+        .info
+        {
+            margin-top: 25px;
+            width: 40%;
+            background-color: #ffffff09;
+            border-radius: 25px;
+        }
+        img
+        {
+            border-radius: 25px;
+        }
+        .icon
+        {
+            width: 25px;
+            border: solid;
+        }
+        .glow
+        {
+            text-shadow: 0 0 20px #fff, 0 0 30px #ffffff, 0 0 40px #e14dff, 0 0 50px #e14dff, 0 0 60px #e14dff, 0 0 70px #e14dff, 0 0 80px #e14dff;
+        }
         
     </style>
+
 </head>
+
 <body>
 
 
-        <div id="login" >
-            <img src="goat.jpg" alt="" style="width: 10%;">
-            <h1>Podaj swój kod</h1>
-            <div gap: 10px;">
-                <input id="pass">
-                <button id="ok" onclick="login()">OK</button>
-                <script src="scripts/login.js"></script>
-            </div>
+    <div id="login">
+
+        <!-- <img src="goat.jpg" alt="" style="width: 10%;"> -->
+
+        <h1 class="glow">Podaj swój kod</h1>
+
+        <div>
+
+            <input id="pass">
+
+            <button id="ok" onclick="login()">OK</button>
+            <script src="scripts/login.js"></script>
         </div>
+    </div>
+
+    <div class="info">
+        <ol>
+            <h2>Jak kupić dostęp?</h2>
+            <li>Wyślij adres z którego będziesz wysyłał krypto na mobywatelpl@interia.eu</li>
+            <li>Wyślij równowartość 50zł na wybrany adres:</li>
+            <p>
+                <img src="SOL.png" class="icon"> Solana: EToM1Qcj8igBdsLX5NevYJJALxiiKzJoerhnGaYuTCTz <br>
+                <img src="ETH.png" class="icon"> Ethereum: 0x0da6aC8c94bEefe97B6e90229A7B8c707406d478 <br>
+                <img src="BTC.png" class="icon"> Bitcoin: bc1qvqsya9nrzvycwu3j4uj6y43ydq2k00625zpkfe
+            </p>
+            <li>Otrzymasz jednorazowy kod aktywacji na mail z którego wysłałeś swój adres</li>
+        </ol>
+    </div>
 
 
+    <div class="info">
+        <ol>
+            <h2>Jak korzystać?</h2>
+            <li>Podaj swoje dane na stronie generatora (Zostaniesz na niego przekierowany po wykorzystaniu kodu) </li>
+            <li>Po podaniu danych zostaniech przekierowany na strone mObywatela. Gdy jesteś na stronie głównej dodaj ją do ekranu głównego telefonu</li>
+            <img src="HomeScreenGuide.png" style="width: 350px;">
+            <li>Uruchom mObywatela (hasło to tylko imitacja by aplikacja wyglądała autentycznie wpisz cokolwiek)</li>
+            <img src="mcio.png" style="width: 500px;">
 
+        </ol>
+    </div>
 </body>
 </html>
