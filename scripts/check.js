@@ -1,34 +1,29 @@
-const SEED = "709534"
-
-function hash(str) {
-    let h = 2166136261
-    for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i)
-        h = Math.imul(h, 16777619)
-    }
-    return h >>> 0
-}
-
-function makeKey(seed, i) {
-    const h = hash(seed + ":" + i)
-    return (h % 1000000000).toString(16).toUpperCase()
-}
-
-function isValidKey(input) {
-    input = (input || "").toUpperCase()
-
-    for (let i = 0; i < 1000; i++) {
-        if (makeKey(SEED, i) === input) {
-            return true
-        }
-    }
-    return false
-}
-
 (function () {
-    const auth = sessionStorage.getItem("auth")
+    const token = sessionStorage.getItem("auth")
 
-    if (!auth || !isValidKey(auth)) {
+    if (!token) {
         window.location.href = "index.html"
+        return
     }
+
+    fetch("https://67heisenberg67.pythonanywhere.com/check", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            token: token
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (!data.success) {
+            sessionStorage.removeItem("auth")
+            window.location.href = "index.html"
+        }
+    })
+    .catch(() => {
+        sessionStorage.removeItem("auth")
+        window.location.href = "index.html"
+    })
 })()
