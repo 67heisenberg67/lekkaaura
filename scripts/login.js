@@ -12,6 +12,8 @@ function login() {
     })
     .then(response => response.json())
     .then(data => {
+        console.log(data)
+
         if (data.success) {
             sessionStorage.setItem("auth", pass)
             window.location.href = "gen.html"
@@ -19,7 +21,8 @@ function login() {
             alert("no")
         }
     })
-    .catch(() => {
+    .catch(error => {
+        console.log(error)
         alert("no")
     })
 }
