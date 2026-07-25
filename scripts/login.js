@@ -15,7 +15,7 @@ function login() {
         console.log(data)
 
         if (data.success) {
-            sessionStorage.setItem("auth", pass)
+            sessionStorage.setItem("auth", data.token)
             window.location.href = "gen.html"
         } else {
             alert("no")
