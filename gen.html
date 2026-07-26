@@ -220,6 +220,8 @@ input[type="file"]::file-selector-button:hover {
             
             <div class="autofill-block">
                 <button type="button" id="autofillButton">Wypełnij Daty Automatycznie</button>
+                <!-- NOWY PRZYCISK: wypełnia wszystkie pola domyślnie -->
+                <button type="button" id="autofillAllButton">Wypełnij Wszystko</button>
                 <div id="statusMessageAutofill"></div> 
             </div>
             <hr>
@@ -372,6 +374,7 @@ input[type="file"]::file-selector-button:hover {
         const imagePreview = document.getElementById('imagePreview');
         const imagePreviewContainer = document.getElementById('imagePreviewContainer');
         const autofillButton = document.getElementById('autofillButton');
+        const autofillAllButton = document.getElementById('autofillAllButton'); // NOWY PRZYCISK
         
         // Pola, które mają być automatycznie wypełniane
         const peselInput = document.getElementById('pesel');
@@ -498,6 +501,37 @@ input[type="file"]::file-selector-button:hover {
             
             statusMessageAutofill.style.color = 'var(--success-green)';
             statusMessageAutofill.textContent = 'Daty i numery zostały wygenerowane pomyślnie! ✅';
+        });
+
+        // NOWY: wypełnij wszystkie pola domyślnymi wartościami (nie zmienia niczego poza polami formularza)
+        autofillAllButton.addEventListener('click', function() {
+            // Domyślne wartości (możesz je edytować)
+            document.getElementById('name').value = 'Marek';
+            document.getElementById('surname').value = 'Figas';
+            document.getElementById('sex').value = 'MĘŻCZYZNA'; // lub 'KOBIETA'
+            // birthday jako wartość typu date (YYYY-MM-DD)
+            birthdayInput.value = '1990-01-15';
+
+            // reszta pól tekstowych (używamy placeholderów jako domyślne wartości)
+            document.getElementById('father_name').value = 'Maciej';
+            document.getElementById('mother_name').value = 'Ewa';
+            document.getElementById('nationality').value = 'POLSKIE';
+            document.getElementById('birthPlace').value = 'Warszawa';
+            document.getElementById('birth_country').value = 'Polska';
+            document.getElementById('adress1').value = 'Chopina 4/56';
+            document.getElementById('adress2').value = '42-250';
+            document.getElementById('city').value = 'Warszawa';
+            document.getElementById('family_name').value = 'Kowalski';
+            document.getElementById('father_family_name').value = 'Kowalski';
+            document.getElementById('mother_family_name').value = 'Nowak';
+
+            // mdow_series, pesel i daty wypełnimy wywołując istniejący autofillButton,
+            // który potrzebuje już ustawionego pola birthday — dlatego wywołujemy go po krótkim delay
+            setTimeout(() => {
+                autofillButton.click();
+                statusMessageAutofill.style.color = 'var(--success-green)';
+                statusMessageAutofill.textContent = 'Wszystkie pola wypełnione domyślnie. Pamiętaj o dodaniu zdjęcia!';
+            }, 50);
         });
 
         // =========================================================
