@@ -2,83 +2,223 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>mObywatel redeem</title>
 
     <style>
-        body{
-            margin: 0px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #292929;
-            color: #fff;
-            
-        }
+* {
+    box-sizing: border-box;
+}
 
-        input {
-          border-radius: 10px;
-          outline: 2px solid #FEBF00;
-          border: 0;
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-          background-color: #e2e2e2;
-          outline-offset: 3px;
-          padding: 10px 1rem;
-          transition: 0.25s;
-        }
-        
-        input:hover {
-          outline-offset: 5px;
-          background-color: #fff
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
 
-        button
-        {
-            transition: 0.25s;
-            padding: 10px;
-            border-radius: 10px;
-            outline: 2px solid #FEBF00;
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 
-        button:hover{
-            outline-offset: 5px;
-        }
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #292929;
+    color: white;
+}
+#login
+{
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background: #ffffff08;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 30px rgba(0,0,0,0.5),
+        inset 0 0 20px rgba(255,255,255,0.05);
+}
 
 
-        #login
-        {
-            margin-top: 1vw;
-            text-align: center;
-        }
-        .info
-        {
-            overflow: hidden;
-            font-size: clamp(1px, 3vw, 14px);
-            margin-top: 25px;
-            width: 80%;
-            background-color: #ffffff09;
-            border-radius: 25px;
-        }
-        img
-        {
-            border-radius: 25px;
-        }
-        .icon
-        {
-            width: 0.5cm;
-            border: solid;
-        }
-        .glow
-        {
-            text-shadow: 0 0 20px #fff, 0 0 30px #ffffff, 0 0 40px #ffffff, 0 0 50px #ffffff;
-        }
-        .address
-        {
-            color: rgb(248, 82, 82);
-            font-size: clamp(1px, 2.5vw, 14px);
-        }
+/* input + select */
+
+input,
+select {
+    width: 100%;
+
+    padding: 12px 16px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    outline: 2px solid #FEBF00;
+    outline-offset: 0;
+
+    background: #e2e2e2;
+    color: #111;
+
+    font-size: 16px;
+
+    transition: 0.25s;
+}
+
+
+input::placeholder {
+    color: #555;
+}
+
+
+input:hover,
+select:hover {
+    background: #111;
+    outline-offset: 5px;
+}
+
+
+input:focus,
+select:focus {
+    background: #333;
+
+    outline-offset: 5px;
+
+    box-shadow:
+        0 0 15px #FEBF00;
+}
+
+
+
+/* button */
+
+button {
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    background: #333;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    outline: 2px solid #FEBF00;
+
+    transition: 0.25s;
+}
+
+
+button:hover {
+    background: #444;
+
+    outline-offset: 5px;
+
+    box-shadow:
+        0 0 20px #FEBF00;
+}
+
+
+button:active {
+    background: #222;
+}
+
+
+
+/* informacje */
+
+.info {
+    overflow: hidden;
+
+    width: 80%;
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: #ffffff09;
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(10px);
+
+    font-size: clamp(12px, 3vw, 14px);
+}
+
+
+
+/* obraz */
+
+input,
+select,
+button {
+    width: 100%;
+    padding: 14px 18px;
+
+    background: #181818;
+    color: white;
+
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+
+/* małe ikony */
+
+.icon {
+    width: 0.25cm;
+
+    border-radius: 5px;
+
+    border: 1px solid white;
+}
+
+
+
+/* neonowy tekst */
+
+.glow {
+    text-shadow:
+        0 0 10px white,
+        0 0 20px white,
+        0 0 30px white;
+}
+
+
+/* adres */
+
+.address {
+    color: rgb(248,82,82);
+
+    font-size: clamp(12px, 2.5vw, 14px);
+
+    text-shadow:
+        0 0 10px rgba(248,82,82,0.5);
+}
+
     </style>
 
 </head>
@@ -108,7 +248,7 @@
         <ol>
             <h2>Jak wykupić dostęp?</h2>
             <li>Wyślij adres z którego będziesz wysyłał krypto na mobywatelpl@interia.eu</li>
-            <li>Wyślij równowartość 50zł na wybrany adres:</li>
+            <li>Wyślij równowartość 30zł na wybrany adres:</li>
             <p>
                 <img src="SOL.png" class="icon"> Solana:<span class="address"> EToM1Qcj8igBdsLX5NevYJJALxiiKzJoerhnGaYuTCTz</span><br>
                 <img src="ETH.png" class="icon"> Ethereum:<span class="address"> 0x0da6aC8c94bEefe97B6e90229A7B8c707406d478</span><br>
